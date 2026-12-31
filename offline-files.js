@@ -1,6 +1,6 @@
 /* Made by tools/make-offline-list.py. Do not change it by hand. */
 self.OFFLINE = {
- "version": "66ca04d1610d",
+ "version": "9ff71871347d",
  "files": [
   "./",
   "assets/fonts/onest-latin-ext-wght-normal.woff2",

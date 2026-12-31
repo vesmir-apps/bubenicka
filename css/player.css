@@ -7,7 +7,7 @@
 */
 
 /* ==================== Frame ==================== */
-.player { position: fixed; inset: 0; z-index: 10; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--paper); overflow: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.player { position: fixed; inset: 0; z-index: 10; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--ground, var(--paper)); overflow: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .player-top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 10px; padding: 10px 12px 6px; text-align: center; }
 .player-top h1 { font-size: clamp(1.25rem, 1rem + 1.6vw, 1.9rem); }
 .steps { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
@@ -122,7 +122,7 @@
 .view-staff .triplet { font-size: 12px; font-weight: 750; text-anchor: middle; fill: var(--ink); }
 
 /* ==================== Concert ==================== */
-.mode-concert { --paper: #2A0826; --field: #451340; --line: #5C2354; --ink: #FFE8F2; --ink-soft: #D9A9C6; --page: #7A0F3F;
+.mode-concert { --ground: initial; --paper: #2A0826; --field: #451340; --line: #5C2354; --ink: #FFE8F2; --ink-soft: #D9A9C6; --page: #7A0F3F;
   --hh: #55DCD2; --sn: #FF7DB9; --bd: #BFA5FF; --cr: #FFC457; --rd: #74E2A8; --t1: #FF9182; --t2: #FFAE78; --ft: #F0A6CB; --hf: #8CC4FF; color: var(--ink); }
 .mode-concert > header, .mode-concert > footer { padding-left: 24px; padding-right: 24px; }
 .mode-concert .play-button { background: #FFC93C; color: #3A0B33; }

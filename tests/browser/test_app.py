@@ -229,6 +229,40 @@ def test_first_day(browser):
     phone.context.close()
 
 
+def test_light_and_note(browser):
+    """With light nothing big is white, the letters are readable, and the note is under the drums."""
+    phone = Phone(browser, "tablet")
+    page = phone.page
+    grounds = {}
+    for tab in TABS:
+        phone.open(tab)
+        grounds[tab] = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    check("with light every screen stands on sand", set(grounds.values()) == {"rgb(239, 228, 207)"}, set(grounds.values()))
+    weak = page.evaluate("""() => {
+      const style = getComputedStyle(document.documentElement);
+      const light = name => {
+        const parts = style.getPropertyValue(name).trim().match(/[0-9a-f]{2}/gi).map(part => parseInt(part, 16) / 255);
+        const [r, g, b] = parts.map(part => part <= .04045 ? part / 12.92 : ((part + .055) / 1.055) ** 2.4);
+        return .2126 * r + .7152 * g + .0722 * b;
+      };
+      const weak = [];
+      for (const letters of ["--ink", "--ink-soft", "--hh", "--sn", "--bd", "--cr", "--rd", "--t1", "--t2", "--ft", "--hf"])
+        for (const ground of ["--ground", "--paper", "--field"]) {
+          const contrast = (light(ground) + .05) / (light(letters) + .05);
+          if (contrast < 4.5) weak.push(`${letters} on ${ground}: ${contrast.toFixed(2)}`);
+        }
+      return weak;
+    }""")
+    check("the letters and the drums are readable on sand", not weak, weak)
+    for data, name in ((WELCOMED, "today"), (None, "welcome")):
+        other = Phone(browser, data=data)
+        other.open()
+        kit, note = (other.page.locator(place).bounding_box() for place in (".drum-kit", ".kit-note"))
+        check(f"the note is right under the drums ({name})", 0 <= note["y"] - kit["y"] - kit["height"] < 30)
+        other.context.close()
+    phone.context.close()
+
+
 def test_exercise(browser):
     phone = Phone(browser)
     page = phone.page
@@ -470,7 +504,7 @@ def main():
     server = start_server()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome", args=["--autoplay-policy=no-user-gesture-required"])
-        for test in (test_sound, test_first_day, test_exercise, test_player_buttons, test_backup, test_careless_use, test_concert, test_own_identity, test_double_click, test_no_outside_requests, test_screens, test_scores):
+        for test in (test_sound, test_first_day, test_light_and_note, test_exercise, test_player_buttons, test_backup, test_careless_use, test_concert, test_own_identity, test_double_click, test_no_outside_requests, test_screens, test_scores):
             test(browser)
         if "--session" in sys.argv:
             test_session(browser)

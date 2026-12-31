@@ -1,7 +1,8 @@
 /*
   base.css - Colors, letters, buttons and everything that several screens share.
 
-  How to change: the colors are at the top. Each tab has its own background
+  How to change: the colors are at the top. With light, everything stands on sand
+                 (--ground), because pure white dazzles. Each tab has its own color
                  (--page) and the color of the drum kit (--kit) paints the buttons.
   Depends on:    assets/fonts/.
 */
@@ -15,13 +16,13 @@
 /* ==================== Colors ==================== */
 :root {
   color-scheme: light;
-  --ink: #3A0B33; --ink-soft: #74476C; --paper: #FFFFFF; --line: #F0DCE8; --field: #FBF1F6;
+  --ink: #3A0B33; --ink-soft: #673D60; --ground: #EFE4CF; --paper: #F6EDDB; --line: #DDCBAA; --field: #EADCC2;
   --bar: #3A0B33; --on-bar: #F3C9DD;
   --page-path: #DCCBFF; --page-songs: #FFA9CB; --page-metronome: #96E4DC; --page-me: #FFD873;
   --page: var(--kit-soft);
   --display: Shrikhand, Georgia, serif;
-  /* One color for each drum, dark enough to be read on white */
-  --hh: #0A8580; --sn: #D9146F; --bd: #6A3BD6; --cr: #C76A00; --rd: #1B8452; --t1: #DE3A28; --t2: #A8470F; --ft: #7D3A5E; --hf: #2F6FB3;
+  /* One color for each drum, dark enough to be read on sand */
+  --hh: #076B67; --sn: #BC0D5E; --bd: #6A3BD6; --cr: #845500; --rd: #146B41; --t1: #B42717; --t2: #9C420E; --ft: #7D3A5E; --hf: #265F9C;
 }
 :root, [data-kit=coral], .kit-coral { --kit: #FF6A57; --kit-deep: #D9402E; --kit-soft: #FFC7BC; --on-kit: #3A0B33; }
 [data-kit=fuchsia], .kit-fuchsia { --kit: #E0187B; --kit-deep: #A80F5A; --kit-soft: #FFB8D6; --on-kit: #FFFFFF; }
@@ -30,15 +31,16 @@
 [data-kit=mint], .kit-mint { --kit: #3CCBBE; --kit-deep: #0E9388; --kit-soft: #B5EFE8; --on-kit: #3A0B33; }
 
 /* The dark colors are written twice: once for the choice of the phone and once
-   for her own choice. CSS has no way to share them. */
+   for her own choice. CSS has no way to share them. Without --ground ("initial"
+   empties it), each screen stands on its own dark color. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
-  color-scheme: dark;
+  color-scheme: dark; --ground: initial;
   --ink: #FFE8F2; --ink-soft: #D9A9C6; --paper: #34102E; --line: #57274E; --field: #471A3F; --bar: #1C0519; --on-bar: #D9A9C6;
   --page-path: #2C1552; --page-songs: #5A0F38; --page-metronome: #0A3F3C; --page-me: #4D3304; --page: #4A1433;
   --hh: #55DCD2; --sn: #FF7DB9; --bd: #BFA5FF; --cr: #FFC457; --rd: #74E2A8; --t1: #FF9182; --t2: #FFAE78; --ft: #F0A6CB; --hf: #8CC4FF;
 } }
 [data-theme=dark] {
-  color-scheme: dark;
+  color-scheme: dark; --ground: initial;
   --ink: #FFE8F2; --ink-soft: #D9A9C6; --paper: #34102E; --line: #57274E; --field: #471A3F; --bar: #1C0519; --on-bar: #D9A9C6;
   --page-path: #2C1552; --page-songs: #5A0F38; --page-metronome: #0A3F3C; --page-me: #4D3304; --page: #4A1433;
   --hh: #55DCD2; --sn: #FF7DB9; --bd: #BFA5FF; --cr: #FFC457; --rd: #74E2A8; --t1: #FF9182; --t2: #FFAE78; --ft: #F0A6CB; --hf: #8CC4FF;
@@ -52,7 +54,7 @@
 *, ::before, ::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.45 Onest, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+body { margin: 0; background: var(--ground, var(--page)); color: var(--ink); font: 400 1.0625rem/1.45 Onest, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 body.is-playing { overflow: hidden; }
 h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }

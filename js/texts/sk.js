@@ -25,7 +25,7 @@ const TEXTS_SK = {
   hello: "Ahoj, {name}!", howLong: "Koľko máš dnes času?", minutesLong: "{count} min",
   whereAreYou: "Kde dnes hráš?", placeKit: "Za bicími", placeSticks: "Bez súpravy",
   sticksText: "Paličky na podložke alebo vankúši a obe nohy na zemi: [pravá|ľavá] je basový bubon, [ľavá|pravá] hi-hat.",
-  tapDrums: "Ťukni na bicie, hrajú.", todayPlan: "Dnes ťa čaká", songOfToday: "Pieseň, ktorú sa učíš",
+  tapDrums: "Ťukni na bicie a budú hrať.", todayPlan: "Dnes ťa čaká", songOfToday: "Pieseň, ktorú sa učíš",
   warmup: "Rozcvička", review: "Opakovanie", new: "Nové", song: "Pieseň",
   playedToday: "Dnes si hrala {count} min", startSession: "Začať {count} min",
 

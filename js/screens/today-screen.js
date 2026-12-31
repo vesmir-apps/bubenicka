@@ -19,7 +19,7 @@ const TodayScreen = (() => {
     const { days } = Store.data;
     const playedToday = Math.round((days[Store.today()] || 0) / 60);
     return `<section class="hero"><h1>${t("hello", { name: OWNER_NAME })}</h1>
-        <p>${playedToday ? t("playedToday", { count: playedToday }) : t("tapDrums")}</p><div class="kit-place"></div></section>
+        ${playedToday ? `<p>${t("playedToday", { count: playedToday })}</p>` : ""}<div class="kit-place"></div><p class="kit-note">${t("tapDrums")}</p></section>
       <section class="panel start-panel">
         <h2>${t("howLong")}</h2>
         <div class="drum-heads" role="radiogroup" aria-label="${t("howLong")}">${SessionPlanner.LENGTHS.map(length =>

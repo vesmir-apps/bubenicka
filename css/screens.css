@@ -6,6 +6,7 @@
 
 /* ==================== Drum kit ==================== */
 .drum-kit { display: block; width: 100%; max-width: 620px; margin: 0 auto; overflow: visible; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.kit-note { max-width: none; margin-top: 6px; text-align: center; font-size: .95rem; font-weight: 600; color: var(--ink-soft); }
 .drum-kit .rug { fill: var(--ink); opacity: .13; }
 .drum-kit .stand { fill: none; stroke: #8C6A86; stroke-width: 4; stroke-linecap: round; }
 .drum-kit .shell { fill: var(--kit); stroke: var(--kit-deep); stroke-width: 3; }
@@ -34,7 +35,7 @@
 .welcome .languages { justify-self: end; display: flex; gap: 6px; }
 .welcome .languages button { min-height: 44px; padding: 6px 14px; border-radius: 999px; }
 .welcome .languages [aria-pressed=true] { background: var(--ink); color: var(--paper); font-weight: 700; }
-.welcome .color input:checked + i { box-shadow: 0 0 0 4px var(--page), 0 0 0 8px var(--ink); }
+.welcome .color input:checked + i { box-shadow: 0 0 0 4px var(--ground, var(--page)), 0 0 0 8px var(--ink); }
 .welcome .quiet-button { background: var(--paper); }
 .welcome .row .big-button { flex: 1; }
 .choices { display: grid; gap: 10px; }

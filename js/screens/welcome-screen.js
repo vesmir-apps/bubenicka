@@ -22,7 +22,7 @@ const WelcomeScreen = (() => {
     return `<section class="welcome">
       <div class="languages">${Object.entries(LANGUAGES).map(([code, { name }]) =>
         `<button type="button" data-language="${code}" aria-pressed="${code === currentLanguage()}">${name}</button>`).join("")}</div>
-      <div class="kit-place"></div>
+      <div><div class="kit-place"></div><p class="kit-note">${t("tapDrums")}</p></div>
       <h1>${t("welcomeTitle", { name: OWNER_NAME })}</h1><p>${t("welcomeText")}</p>
       <fieldset class="colors"><legend>${t("kitColor")}</legend>${colorButtons()}</fieldset>
       <button class="big-button" type="button" id="next">${t("next")}</button></section>`;

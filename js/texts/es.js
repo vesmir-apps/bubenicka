@@ -20,7 +20,7 @@ const TEXTS_ES = {
   hello: "¡Hola, {name}!", howLong: "¿Cuánto tiempo tienes hoy?", minutesLong: "{count} min",
   whereAreYou: "¿Dónde tocas hoy?", placeKit: "En la batería", placeSticks: "Sin batería",
   sticksText: "Baquetas en un pad o una almohada, y los dos pies en el piso: el [derecho|izquierdo] es el bombo y el [izquierdo|derecho], el hi-hat.",
-  tapDrums: "Toca la batería: suena.", todayPlan: "Hoy te espera", songOfToday: "La canción que estás aprendiendo",
+  tapDrums: "Toca la batería para escucharla sonar.", todayPlan: "Hoy te espera", songOfToday: "La canción que estás aprendiendo",
   warmup: "Calentar", review: "Repasar", new: "Nuevo", song: "Canción",
   playedToday: "Hoy tocaste {count} min", startSession: "Empezar {count} min",
 
