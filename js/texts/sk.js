@@ -68,7 +68,9 @@ const TEXTS_SK = {
   installed: "Aplikácia je na ploche.", backup: "Záloha", backupText: "Pokrok je len v tomto zariadení. Ulož si ho do súboru, ak meníš telefón.",
   saveFile: "Uložiť zálohu", openFile: "Načítať zálohu", fileName: "bubenicka-zaloha", fileSaved: "Záloha je uložená.", fileNotSaved: "Zálohu sa nepodarilo uložiť.",
   imported: "Hotovo, pokrok je späť.", cannotRead: "Toto nie je záloha z Bubeníčky. Vyber súbor, ktorý sa začína „bubenicka-zaloha“.",
-  about: "O aplikácii", gift: "Darček pre Lucy.", privacy: "Bez účtu, bez reklám. Nič z toho, čo tu urobíš, neopustí tvoje zariadenie.",
+  information: "Informácie", gift: "Darček pre Lucy.",
+  offerToExtend: "Ak budeš chcieť, s radosťou aplikáciu rozšírim. Stačí mi povedať.",
+  privacy: "Bez účtu, bez reklám. Nič z toho, čo tu urobíš, neopustí tvoje zariadenie.",
   credits: "Zvuky bicích: {kit}, licencia {license}, skrátené. Písma Shrikhand a Onest, licencia OFL. Vytvorené s pomocou Claude.",
 
   // Stickers

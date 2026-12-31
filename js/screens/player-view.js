@@ -6,6 +6,9 @@
 */
 const PlayerView = (() => {
 
+  /** A sound that can be turned off. player.js draws the speaker, crossed out or not. */
+  const soundToggle = (setting, text) => `<button type="button" data-toggle="${setting}"><span class="speaker"></span>${t(text)}</button>`;
+
   /** The fixed parts: top bar, score, phase and controls. */
   function frame({ isConcert, steps }) {
     return `
@@ -28,10 +31,10 @@ const PlayerView = (() => {
           <button type="button" class="play-button" data-action="play"></button>
         </div>
         <div class="toggles">
-          ${isConcert ? "" : `<button type="button" data-action="listen">${icon("listen")}${t("listen")}</button><button type="button" data-toggle="drumsOn">${t("drumsSound")}</button>`}
-          <button type="button" data-toggle="clickOn">${t("clickSound")}</button>
+          ${isConcert ? "" : `<button type="button" data-action="listen">${icon("listen")}${t("listen")}</button>${soundToggle("drumsOn", "drumsSound")}`}
+          ${soundToggle("clickOn", "clickSound")}
           <button type="button" data-action="view"></button>
-          <button type="button" data-action="skip" ${steps < 2 ? "hidden" : ""}>${t("skip")}</button>
+          <button type="button" data-action="skip" ${steps < 2 ? "hidden" : ""}>${t("skip")}${icon("skip")}</button>
         </div>
       </footer>
       ${isConcert ? `<div class="curtain left"></div><div class="curtain right"></div>` : ""}

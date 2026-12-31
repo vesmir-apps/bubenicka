@@ -66,7 +66,7 @@ const MeScreen = (() => {
     return `<section class="panel"><h2>${t("backup")}</h2><p>${t("backupText")}</p>
         <div class="row"><button type="button" class="quiet-button" id="save-file">${t("saveFile")}</button><button type="button" class="quiet-button" id="open-file">${t("openFile")}</button></div>
         <input type="file" id="backup-file" accept=".json,application/json" hidden></section>
-      <section class="panel about"><h2>${t("about")}</h2><p class="gift">${t("gift")}</p><p>${t("privacy")}</p>
+      <section class="panel about"><h2>${t("information")}</h2><p class="gift">${t("gift")}</p><p class="offer">${t("offerToExtend")}</p><p>${t("privacy")}</p>
         <p>${/* The license of the sounds (CC BY 4.0) requires this credit: do not remove it. */ t("credits", {
           kit: link("https://www.drumgizmo.org/wiki/doku.php?id=kits", "MuldjordKit, DrumGizmo"), license: link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0") })}</p></section>`;
   }

@@ -63,7 +63,9 @@ const TEXTS_ES = {
   installed: "La app está en la pantalla de inicio.", backup: "Respaldo", backupText: "El avance está solo en este dispositivo. Guárdalo en un archivo si cambias de teléfono.",
   saveFile: "Guardar respaldo", openFile: "Traer respaldo", fileName: "bubenicka-respaldo", fileSaved: "El respaldo está guardado.", fileNotSaved: "No se pudo guardar el respaldo.",
   imported: "Listo, tu avance está de vuelta.", cannotRead: "Ese archivo no es un respaldo de Bubeníčka. Elige uno que empiece con «bubenicka-respaldo».",
-  about: "Acerca de la app", gift: "Un regalo para Lucy.", privacy: "Sin cuenta y sin publicidad. Nada de lo que hagas aquí sale de tu dispositivo.",
+  information: "Información", gift: "Un regalo para Lucy.",
+  offerToExtend: "Estaré encantado de ampliar la app si quieres. Solo tienes que pedírmelo.",
+  privacy: "Sin cuenta y sin publicidad. Nada de lo que hagas aquí sale de tu dispositivo.",
   credits: "Sonidos de batería: {kit}, licencia {license}, recortados. Tipografías Shrikhand y Onest, licencia OFL. Hecha con ayuda de Claude.",
 
   // Stickers

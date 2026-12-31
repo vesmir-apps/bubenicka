@@ -234,7 +234,12 @@ def test_exercise(browser):
     page = phone.page
     phone.open("path")
     page.click("[data-exercise=march-in-place]")
-    for _ in range(80):
+    first = int(page.inner_text("#tempo-value b"))
+    page.click("[data-action=faster]")
+    second = int(page.inner_text("#tempo-value b"))
+    page.click("[data-action=slower]")
+    check("the tempo changes one BPM at a time", (second, int(page.inner_text("#tempo-value b"))) == (first + 1, first))
+    for _ in range(160):
         page.click("[data-action=faster]")
     page.click("[data-action=play]")
     page.wait_for_function("document.querySelector('#player').dataset.phase === 'count'", timeout=20000)
@@ -263,6 +268,36 @@ def test_exercise(browser):
     page.wait_for_timeout(200)
     check("no errors while playing", not phone.errors, phone.errors)
     phone.context.close()
+
+
+def test_player_buttons(browser):
+    """The speakers are crossed out alone, "skip" stands out and "+" is not next to "play"."""
+    phone = Phone(browser)
+    page = phone.page
+    phone.open()
+    page.click("#start-session")
+    for toggle in ("drumsOn", "clickOn"):
+        button = page.locator(f"[data-toggle={toggle}]")
+        was_on = button.get_attribute("aria-pressed") == "true"
+        looks = {}
+        for _ in range(2):
+            looks[button.get_attribute("aria-pressed")] = button.locator(".gap").count()
+            button.click()
+        line = button.evaluate("element => getComputedStyle(element).textDecorationLine")
+        check(f"only the speaker is crossed out ({toggle})", looks == {"true": 0, "false": 1} and line == "none", looks)
+        check(f"two taps leave it as it was ({toggle})", (button.get_attribute("aria-pressed") == "true") == was_on)
+    color = "element => getComputedStyle(element).backgroundColor"
+    others = {button.evaluate(color) for button in page.locator(".toggles button:not([data-action=skip])").all()}
+    check("skip does not look like the other buttons", page.locator("[data-action=skip]").evaluate(color) not in others)
+    phone.context.close()
+    for size in ("small phone", "phone", "tablet"):
+        phone = Phone(browser, size)
+        phone.open("path")
+        phone.page.click("[data-exercise=march-in-place]")
+        plus, play = (phone.page.locator(f"[data-action={name}]").bounding_box() for name in ("faster", "play"))
+        gap = play["x"] - plus["x"] - plus["width"]
+        check(f"there is space between + and play ({size})", gap >= 18, f"{gap:.0f} px")
+        phone.context.close()
 
 
 def test_backup(browser):
@@ -372,6 +407,20 @@ def test_offline(browser, server):
     phone.context.close()
 
 
+def test_own_identity(browser):
+    """Several apps share the same github.io address: each one needs an identity of its own."""
+    phone = Phone(browser)
+    phone.open()
+    identity = phone.context.new_cdp_session(phone.page).send("Page.getAppId")["appId"]
+    start = phone.page.evaluate("""async () => {
+      const address = document.querySelector("link[rel=manifest]").href;
+      return new URL((await (await fetch(address)).json()).start_url, address).href;
+    }""")
+    is_in_manifest = "id" in json.loads((APP / "manifest.webmanifest").read_text(encoding="utf-8"))
+    check("the phone does not confuse it with another app of the same address", identity == start and not is_in_manifest, identity)
+    phone.context.close()
+
+
 def test_double_click(browser):
     phone = Phone(browser, address=APP.joinpath("index.html").as_uri())
     phone.open("songs")
@@ -421,7 +470,7 @@ def main():
     server = start_server()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="chrome", args=["--autoplay-policy=no-user-gesture-required"])
-        for test in (test_sound, test_first_day, test_exercise, test_backup, test_careless_use, test_concert, test_double_click, test_no_outside_requests, test_screens, test_scores):
+        for test in (test_sound, test_first_day, test_exercise, test_player_buttons, test_backup, test_careless_use, test_concert, test_own_identity, test_double_click, test_no_outside_requests, test_screens, test_scores):
             test(browser)
         if "--session" in sys.argv:
             test_session(browser)

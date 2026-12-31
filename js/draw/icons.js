@@ -15,6 +15,9 @@ const ICON_SHAPES = {
   play: `<path class="solid" d="M7.5 4.2v15.6L20 12z"/>`,
   stop: `<rect class="solid" x="6" y="6" width="12" height="12" rx="2.5"/>`,
   listen: `<path class="solid" d="M4 9.5v5h3.5l5 4.5V5l-5 4.5z"/><path d="M16 9c1.5 1.8 1.5 4.2 0 6M18.8 6.5c3 3.3 3 7.7 0 11"/>`,
+  // The speaker of "listen" with a line across. "gap" clears a border around that line.
+  muted: `<path class="solid" d="M4 9.5v5h3.5l5 4.5V5l-5 4.5z"/><path d="M16 9c1.5 1.8 1.5 4.2 0 6M18.8 6.5c3 3.3 3 7.7 0 11"/><path class="gap" d="M3 3l18 18"/><path d="M3 3l18 18"/>`,
+  skip: `<path class="solid" d="M5 5v14l10-7z"/><path d="M18.5 5.5v13"/>`,
   close: `<path d="M6 6l12 12M18 6L6 18"/>`,
   back: `<path d="M14.5 5L8 12l6.5 7"/>`,
   minus: `<path d="M5 12h14"/>`,

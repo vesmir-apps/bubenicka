@@ -19,8 +19,8 @@ const Player = (() => {
   const SECONDS_TO_RATE = 9;           // in a session; afterwards "just right" is written down
   const SECONDS_BEFORE_NEXT = 2;       // from the rating to the next block
   const SECONDS_ALONE = 90;            // practice of an exercise opened from the path
-  const TEMPO_STEP = 2;
-  const SPEED_STEP = 5;
+  const TEMPO_STEP = 1;                // exercises, in BPM
+  const SPEED_STEP = 5;                // songs, in percent of the real speed
 
   const $ = id => document.getElementById(id);
 
@@ -319,7 +319,11 @@ const Player = (() => {
     button.innerHTML = icon(isPlaying ? "stop" : "play");
     button.setAttribute("aria-label", t(isPlaying ? "stop" : "play"));
     $("tempo-value").innerHTML = isSong() ? `<b>${tempo}</b><span>%</span>` : `<b>${tempo}</b><span>${t("bpm")}</span>`;
-    box.querySelectorAll("[data-toggle]").forEach(toggle => toggle.setAttribute("aria-pressed", settings[toggle.dataset.toggle]));
+    box.querySelectorAll("[data-toggle]").forEach(toggle => {
+      const isOn = settings[toggle.dataset.toggle];
+      toggle.setAttribute("aria-pressed", isOn);
+      toggle.querySelector(".speaker").innerHTML = icon(isOn ? "listen" : "muted");      // only the speaker is crossed out, not the word
+    });
     box.querySelector("[data-action=view]").textContent = t(settings.view === "dots" ? "viewStaff" : "viewDots");
     box.querySelectorAll("[data-size]").forEach(option => option.setAttribute("aria-checked", option.dataset.size === settings.size));
   }

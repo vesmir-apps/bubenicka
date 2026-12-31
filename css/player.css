@@ -38,7 +38,9 @@
 #pulse { grid-column: 2; grid-row: 1; display: flex; gap: 8px; }
 #pulse i { width: 16px; height: 16px; border-radius: 50%; background: var(--paper); }
 #pulse i.on { background: var(--ink); transform: scale(1.35); }
-.main-buttons { display: grid; grid-template-columns: 60px minmax(88px, 130px) 60px 84px; justify-content: center; align-items: center; gap: 10px; }
+/* The last column is wider than the play button: that space keeps "+" away from it. */
+.main-buttons { display: grid; grid-template-columns: 60px minmax(76px, 130px) 60px 102px; justify-content: center; align-items: center; gap: 10px; }
+.main-buttons .play-button { justify-self: end; }
 .round-button.big { width: 60px; height: 60px; background: var(--paper); }
 #tempo-value { display: grid; justify-items: center; line-height: 1; }
 #tempo-value b { font: 400 2.7rem/1 var(--display); }
@@ -46,7 +48,11 @@
 .toggles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .toggles button { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 14px; border-radius: 999px; background: var(--paper); font-size: .95rem; font-weight: 650; }
 .toggles .icon { width: 20px; height: 20px; }
-.toggles [aria-pressed=false] { background: transparent; box-shadow: inset 0 0 0 2px var(--ink-soft); text-decoration: line-through; }
+.toggles [aria-pressed=false] { background: transparent; box-shadow: inset 0 0 0 2px var(--ink-soft); }
+.toggles .speaker { display: grid; }
+.toggles .gap { stroke: var(--page); stroke-width: 6; }
+/* "Skip" is the only one that leaves the exercise: it has to be found at a glance. */
+.toggles [data-action=skip] { background: var(--ink); color: var(--paper); font-weight: 750; padding: 6px 18px; }
 
 #player-options { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 30px; background: var(--paper); color: var(--ink); }
 #player-options[open] { display: grid; gap: 14px; }
@@ -138,7 +144,7 @@
 
 /* ==================== Very narrow phones ==================== */
 @media (max-width: 359px) {
-  .main-buttons { grid-template-columns: 50px minmax(0, 1fr) 50px 72px; gap: 6px; }
+  .main-buttons { grid-template-columns: 50px minmax(0, 1fr) 50px 86px; gap: 6px; }
   .round-button.big { width: 50px; height: 50px; }
   .play-button { width: 72px; height: 72px; }
   #tempo-value b { font-size: 2.2rem; }
@@ -151,6 +157,10 @@
   .phase { grid-template-columns: auto 1fr; justify-items: start; }
   #pulse { grid-row: 2; grid-column: 1 / -1; } #phase-detail { grid-column: 2; text-align: left; }
   .toggles { justify-content: flex-end; }
+}
+/* Tablets standing up: five buttons do not fit beside the others, so they get their own line. */
+@media (min-width: 760px) and (max-width: 1099px) and (min-height: 521px) {
+  .toggles { grid-column: 1 / -1; justify-content: center; }
 }
 @media (max-height: 520px) {
   .player { grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: auto minmax(0, 1fr); }
