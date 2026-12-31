@@ -1,0 +1,118 @@
+/*
+  base.css - Colors, letters, buttons and everything that several screens share.
+
+  How to change: the colors are at the top. Each tab has its own background
+                 (--page) and the color of the drum kit (--kit) paints the buttons.
+  Depends on:    assets/fonts/.
+*/
+
+/* ==================== Letters ==================== */
+@font-face { font-family: Shrikhand; src: url(../assets/fonts/shrikhand-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; font-display: swap; }
+@font-face { font-family: Shrikhand; src: url(../assets/fonts/shrikhand-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+2122; font-display: swap; }
+@font-face { font-family: Onest; src: url(../assets/fonts/onest-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; font-display: swap; }
+@font-face { font-family: Onest; src: url(../assets/fonts/onest-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+2000-206F, U+2122; font-display: swap; }
+
+/* ==================== Colors ==================== */
+:root {
+  color-scheme: light;
+  --ink: #3A0B33; --ink-soft: #74476C; --paper: #FFFFFF; --line: #F0DCE8; --field: #FBF1F6;
+  --bar: #3A0B33; --on-bar: #F3C9DD;
+  --page-path: #DCCBFF; --page-songs: #FFA9CB; --page-metronome: #96E4DC; --page-me: #FFD873;
+  --page: var(--kit-soft);
+  --display: Shrikhand, Georgia, serif;
+  /* One color for each drum, dark enough to be read on white */
+  --hh: #0A8580; --sn: #D9146F; --bd: #6A3BD6; --cr: #C76A00; --rd: #1B8452; --t1: #DE3A28; --t2: #A8470F; --ft: #7D3A5E; --hf: #2F6FB3;
+}
+:root, [data-kit=coral], .kit-coral { --kit: #FF6A57; --kit-deep: #D9402E; --kit-soft: #FFC7BC; --on-kit: #3A0B33; }
+[data-kit=fuchsia], .kit-fuchsia { --kit: #E0187B; --kit-deep: #A80F5A; --kit-soft: #FFB8D6; --on-kit: #FFFFFF; }
+[data-kit=peach], .kit-peach { --kit: #FFA24D; --kit-deep: #DE7411; --kit-soft: #FFD9AE; --on-kit: #3A0B33; }
+[data-kit=lavender], .kit-lavender { --kit: #B18CFF; --kit-deep: #7E52DB; --kit-soft: #DFD0FF; --on-kit: #3A0B33; }
+[data-kit=mint], .kit-mint { --kit: #3CCBBE; --kit-deep: #0E9388; --kit-soft: #B5EFE8; --on-kit: #3A0B33; }
+
+/* The dark colors are written twice: once for the choice of the phone and once
+   for her own choice. CSS has no way to share them. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  color-scheme: dark;
+  --ink: #FFE8F2; --ink-soft: #D9A9C6; --paper: #34102E; --line: #57274E; --field: #471A3F; --bar: #1C0519; --on-bar: #D9A9C6;
+  --page-path: #2C1552; --page-songs: #5A0F38; --page-metronome: #0A3F3C; --page-me: #4D3304; --page: #4A1433;
+  --hh: #55DCD2; --sn: #FF7DB9; --bd: #BFA5FF; --cr: #FFC457; --rd: #74E2A8; --t1: #FF9182; --t2: #FFAE78; --ft: #F0A6CB; --hf: #8CC4FF;
+} }
+[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #FFE8F2; --ink-soft: #D9A9C6; --paper: #34102E; --line: #57274E; --field: #471A3F; --bar: #1C0519; --on-bar: #D9A9C6;
+  --page-path: #2C1552; --page-songs: #5A0F38; --page-metronome: #0A3F3C; --page-me: #4D3304; --page: #4A1433;
+  --hh: #55DCD2; --sn: #FF7DB9; --bd: #BFA5FF; --cr: #FFC457; --rd: #74E2A8; --t1: #FF9182; --t2: #FFAE78; --ft: #F0A6CB; --hf: #8CC4FF;
+}
+[data-tab=path] { --page: var(--page-path); }
+[data-tab=songs] { --page: var(--page-songs); }
+[data-tab=metronome] { --page: var(--page-metronome); }
+[data-tab=me] { --page: var(--page-me); }
+
+/* ==================== Page ==================== */
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.45 Onest, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+body.is-playing { overflow: hidden; }
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1 { font: 400 clamp(1.9rem, 1.4rem + 2.4vw, 2.9rem)/1.12 var(--display); text-wrap: balance; }
+h2 { font-size: 1.2rem; font-weight: 750; line-height: 1.25; }
+h3 { font-size: 1rem; font-weight: 700; }
+p { max-width: 62ch; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#view { max-width: 1080px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+.title { padding: 8px 6px 20px; display: grid; gap: 8px; }
+.columns { display: grid; gap: 16px; align-items: start; }
+@media (min-width: 760px) { .columns { grid-template-columns: 1fr 1fr; } }
+
+.panel { background: var(--paper); border-radius: 30px; padding: 22px 20px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.panel > p, .hint { color: var(--ink-soft); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ==================== Icons and buttons ==================== */
+.icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.icon .solid { fill: currentColor; stroke: none; }
+.big-button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 58px; padding: 12px 28px; border-radius: 999px; background: var(--kit); color: var(--on-kit); font-size: 1.15rem; font-weight: 750; }
+.quiet-button { min-height: 50px; padding: 10px 22px; border-radius: 999px; background: var(--field); font-weight: 650; }
+.round-button { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: var(--field); }
+.big-button:active, .quiet-button:active, .round-button:active, .play-button:active, .chips button:active { transform: scale(.95); }
+.play-button { display: grid; place-items: center; width: 84px; height: 84px; flex: none; border-radius: 50%; background: var(--kit); color: var(--on-kit); }
+.play-button .icon { width: 42px; height: 42px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button, .switch-two button { min-height: 48px; padding: 8px 18px; border-radius: 999px; background: var(--field); font-weight: 600; }
+.chips button[aria-checked=true], .switch-two button[aria-checked=true] { background: var(--ink); color: var(--paper); }
+.switch-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); }
+.switch-two button { padding: 8px 10px; }
+
+.stepper { display: grid; grid-template-columns: 58px minmax(110px, 1fr) 58px; align-items: center; gap: 8px; max-width: 320px; text-align: center; }
+.stepper.wide { max-width: none; }
+.stepper button { display: grid; place-items: center; height: 58px; border-radius: 50%; background: var(--field); }
+.stepper output { font: 400 1.9rem/1 var(--display); }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--kit-deep); }
+
+legend { font-weight: 650; padding: 0 0 8px; }
+.colors { display: flex; flex-wrap: wrap; gap: 12px; }
+.colors legend { float: left; width: 100%; }
+.color input, .choices input { position: absolute; opacity: 0; }
+.color i { display: block; width: 50px; height: 50px; border-radius: 50%; background: var(--kit); border: 5px solid var(--kit-deep); cursor: pointer; }
+.color input:checked + i { box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--ink); }
+.color input:focus-visible + i { outline: 3px dashed var(--ink); outline-offset: 10px; }
+
+/* ==================== Tabs and messages ==================== */
+#tabs { position: fixed; inset: auto 0 0; z-index: 5; display: flex; justify-content: center; gap: 2px; padding: 8px max(6px, env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)); background: var(--bar); color: var(--on-bar); }
+#tabs a { flex: 1 1 0; max-width: 130px; min-width: 0; display: grid; justify-items: center; gap: 2px; padding: 7px 2px 6px; border-radius: 20px; text-decoration: none; font-size: .78rem; font-weight: 600; }
+#tabs a[aria-current] { background: var(--page); color: var(--ink); }
+#tabs a:focus-visible { outline-color: var(--on-bar); outline-offset: -3px; }
+#notice { position: fixed; inset: auto 16px calc(96px + env(safe-area-inset-bottom)); z-index: 30; width: fit-content; max-width: min(520px, calc(100% - 32px)); margin: 0 auto; padding: 14px 20px; border-radius: 22px; background: var(--ink); color: var(--paper); font-weight: 600; }
+#notice button { margin-left: 14px; padding: 8px 16px; border-radius: 999px; background: var(--kit); color: var(--on-kit); font-weight: 750; }
+
+@media (max-width: 359px) { #tabs a { font-size: .66rem; } }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

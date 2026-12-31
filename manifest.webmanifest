@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Bubeníčka",
+  "short_name": "Bubeníčka",
+  "description": "Bicie po prestávke: krátke cvičenia, kapela a metronóm.",
+  "lang": "sk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFC7BC",
+  "theme_color": "#3A0B33",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<!--
+  index.html - Skeleton of the app.
+
+  What it does:  holds the fixed parts (screen, tabs, player, messages) and loads
+                 the rest. Each file of js/screens/ writes one screen.
+  How to use it: open it with a double click, or from its internet address.
+  Depends on:    css/, js/ and assets/. The order of the scripts matters: each
+                 one uses the ones above it.
+-->
+<title>Bubeníčka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bicie po prestávke: krátke cvičenia, kapela a metronóm. Funguje bez internetu.">
+<meta name="theme-color" content="#3A0B33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bubeníčka">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+
+<main id="view"></main>
+<nav id="tabs" hidden></nav>
+<section id="player" class="player" hidden></section>
+<p id="notice" role="status" hidden></p>
+
+<!-- Texts and saved data -->
+<script src="js/texts/sk.js"></script>
+<script src="js/texts/es.js"></script>
+<script src="js/core/owner.js"></script>
+<script src="js/core/saved-data-rules.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/language.js"></script>
+<script src="js/core/notice.js"></script>
+<script src="js/core/keep-awake.js"></script>
+<script src="js/core/offline.js"></script>
+<!-- Music: only calculations -->
+<script src="js/music/grid.js"></script>
+<script src="js/music/rhythm.js"></script>
+<script src="js/music/melody.js"></script>
+<script src="js/music/exercises-basics.js"></script>
+<script src="js/music/exercises-technique.js"></script>
+<script src="js/music/exercises-songs.js"></script>
+<script src="js/music/songs.js"></script>
+<script src="js/music/pieces.js"></script>
+<script src="js/practice/timeline.js"></script>
+<script src="js/practice/progress.js"></script>
+<script src="js/practice/session-planner.js"></script>
+<!-- Sound -->
+<script src="js/sound/drum-recordings.js"></script>
+<script src="js/sound/band-instruments.js"></script>
+<script src="js/sound/audio-engine.js"></script>
+<!-- Drawings -->
+<script src="js/draw/icons.js"></script>
+<script src="js/draw/stickers.js"></script>
+<script src="js/draw/drum-kit.js"></script>
+<script src="js/draw/score-staff.js"></script>
+<script src="js/draw/score-dots.js"></script>
+<script src="js/draw/score-view.js"></script>
+<!-- Screens -->
+<script src="js/screens/player-view.js"></script>
+<script src="js/screens/player.js"></script>
+<script src="js/screens/welcome-screen.js"></script>
+<script src="js/screens/today-screen.js"></script>
+<script src="js/screens/path-screen.js"></script>
+<script src="js/screens/songs-screen.js"></script>
+<script src="js/screens/metronome-screen.js"></script>
+<script src="js/screens/me-screen.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
